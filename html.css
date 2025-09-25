@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MotorCity — RC Kids Play Area Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent:#ff6b6b; --muted:#9aa4b2; --glass: rgba(255,255,255,0.04);
+      --radius:14px; --glass-2: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter,system-ui,Segoe UI,Roboto,-apple-system, 'Helvetica Neue', Arial; background: linear-gradient(180deg,#071026 0%, #071827 60%); color:#e6eef6;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    }
+    .wrap{display:flex;min-height:100vh}
+    /* Sidebar */
+    .sidebar{width:280px;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.0));padding:28px;border-right:1px solid rgba(255,255,255,0.03);backdrop-filter: blur(6px)}
+    .brand{display:flex;gap:12px;align-items:center;margin-bottom:22px}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent), #ffb86b);display:flex;align-items:center;justify-content:center;font-weight:800;color:#071022}
+    .brand h1{margin:0;font-size:18px}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+    nav{margin-top:18px}
+    .nav-item{display:flex;gap:12px;align-items:center;padding:10px;border-radius:12px;color:var(--muted);cursor:pointer;margin-bottom:8px}
+    .nav-item.active{background:var(--glass);color:#fff}
+    .nav-item svg{opacity:0.9}
+    .sidebar .info{margin-top:18px;padding:12px;border-radius:12px;background:linear-gradient(180deg,var(--glass), var(--glass-2));font-size:13px;color:var(--muted)}
+
+    /* Main */
+    .main{flex:1;padding:28px}
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px}
+    .search{flex:1;max-width:520px;background:rgba(255,255,255,0.03);padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.02);display:flex;gap:10px;align-items:center}
+    .search input{flex:1;background:transparent;border:0;outline:none;color:inherit;font-size:14px}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:22px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:16px;border:1px solid rgba(255,255,255,0.03)}
+    .card h3{margin:0 0 8px 0;font-size:13px;color:var(--muted)}
+    .stat{font-size:22px;font-weight:700}
+
+    /* Hero */
+    .hero{display:flex;gap:20px;margin-top:22px}
+    .hero .intro{flex:1;padding:22px;border-radius:16px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)}
+    .hero h2{margin:0 0 8px 0;font-size:26px}
+    .hero p{margin:0;color:var(--muted);line-height:1.5}
+    .hero .cta{margin-top:16px}
+    .btn{background:var(--accent);color:#071022;padding:10px 14px;border-radius:12px;font-weight:700;border:0;cursor:pointer}
+    .btn.secondary{background:transparent;color:#cfe5ff;border:1px solid rgba(255,255,255,0.06)}
+
+    /* About */
+    .about-grid{display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:18px}
+    .about{padding:18px;border-radius:16px;background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)}
+    .about h3{margin-top:0}
+    .timeline{font-size:14px;color:var(--muted);margin-top:10px}
+
+    /* Contact */
+    .contact{padding:18px;border-radius:12px}
+    form{display:grid;gap:10px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:8px;color:inherit;outline:none}
+
+    footer{margin-top:28px;color:var(--muted);font-size:13px}
+
+    /* Responsive */
+    @media (max-width:900px){.sidebar{display:none}.wrap{flex-direction:column}.main{padding:18px}.about-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">M8</div>
+        <div>
+          <h1>MotorCity</h1>
+          <p>RC Kids Play Area — Swat Township</p>
+        </div>
+      </div>
+
+      <nav>
+        <div class="nav-item active"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 12h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Dashboard</div>
+        <div class="nav-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 20l9-5-9-5-9 5 9 5z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Play Areas</div>
+        <div class="nav-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2v20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 8h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Events</div>
+        <div class="nav-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 8v13H3V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 8V5a5 5 0 0 1 10 0v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Safety</div>
+        <div class="nav-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 8V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="8" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Contact</div>
+      </nav>
+
+      <div class="info">
+        <strong>Established:</strong> 2025<br>
+        <strong>Founder:</strong> Naveed Yousafzai<br>
+        <strong>Location:</strong> Swat Township
+        <p style="margin-top:8px;color:var(--muted)"><em>Our motto:</em> Promote kids' wellbeing with a safe place to enjoy driving small cars.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="opacity:0.9"><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <input placeholder="Search events, bookings or kids' names..." />
+        </div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <button class="btn secondary">New Booking</button>
+          <button class="btn">Contact</button>
+        </div>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Active Sessions</h3>
+          <div class="stat">12</div>
+          <p style="margin-top:8px;color:var(--muted);font-size:13px">Kids currently driving in the play area</p>
+        </div>
+        <div class="card">
+          <h3>Upcoming Events</h3>
+          <div class="stat">3</div>
+          <p style="margin-top:8px;color:var(--muted);font-size:13px">Birthday parties & weekend workshops</p>
+        </div>
+        <div class="card">
+          <h3>Safety Score</h3>
+          <div class="stat">98%</div>
+          <p style="margin-top:8px;color:var(--muted);font-size:13px">Compliance & safety checks completed</p>
+        </div>
+      </div>
+
+      <section class="hero">
+        <div class="intro">
+          <h2>Welcome to MotorCity — Where kids steer the fun</h2>
+          <p>MotorCity is a modern RC car play area designed for families in Swat Township. Established in 2025 by <strong>Naveed Yousafzai</strong>, our goal is to create a safe, supervised environment that promotes children's wellbeing through play, coordination and shared experiences.
+          </p>
+          <div class="cta">
+            <button class="btn">Book a Session</button>
+            <button class="btn secondary" style="margin-left:10px">See Pricing</button>
+          </div>
+        </div>
+        <div style="width:420px;display:flex;flex-direction:column;gap:12px">
+          <div class="card" style="flex:1">
+            <h3>Play Zones</h3>
+            <p class="timeline">Multiple miniature tracks — from beginner obstacle course to mini-highway for confident drivers. Staffed sessions ensure safety.</p>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;justify-content:center;align-items:center">
+            <h3 style="margin-bottom:6px">Today's Highlight</h3>
+            <strong style="font-size:18px">Family Fun Workshop — 4 PM</strong>
+            <p style="margin-top:8px;color:var(--muted)">Bring the whole family for supervised driving, light coaching and prizes.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-grid">
+        <article class="about">
+          <h3>About MotorCity</h3>
+          <p>MotorCity is located in Swat Township and was established in 2025 by <strong>Naveed Yousafzai</strong>. We specialize in age-appropriate RC driving experiences, birthday party packages, and weekend skill workshops. Our space is designed to be bright, clean and fully supervised with trained staff and safety barriers.</p>
+
+          <div class="timeline">
+            <strong>Our Promise:</strong>
+            <ul style="margin-top:8px;color:var(--muted)">
+              <li>Promote kids' wellbeing through active, playful learning.</li>
+              <li>Provide a safe, hygienic environment for families.</li>
+              <li>Create memorable experiences for kids and parents.</li>
+            </ul>
+          </div>
+        </article>
+
+        <aside style="display:flex;flex-direction:column;gap:12px">
+          <div class="card">
+            <h3>Quick Facts</h3>
+            <p style="color:var(--muted);font-size:14px;margin:6px 0">Location: Swat Township<br>Established: 2025<br>Founder: Naveed Yousafzai</p>
+          </div>
+
+          <div class="card">
+            <h3>Opening Hours</h3>
+            <p style="color:var(--muted);font-size:14px;margin:6px 0">Mon - Fri: 3:00 PM — 8:00 PM<br>Sat - Sun: 10:00 AM — 9:00 PM</p>
+          </div>
+        </aside>
+      </section>
+
+      <section style="margin-top:18px">
+        <div class="card contact">
+          <h3>Contact & Booking</h3>
+          <p style="color:var(--muted)">Have questions or want to book a private event? Fill the form and our team will reply within one business day.</p>
+          <form onsubmit="event.preventDefault(); alert('Thanks! We\'ll contact you soon.');">
+            <input type="text" placeholder="Your name" required />
+            <input type="email" placeholder="Email address" required />
+            <input type="tel" placeholder="Phone number" />
+            <textarea rows="4" placeholder="Message (date/time, event type, number of kids)"></textarea>
+            <div style="display:flex;gap:10px;margin-top:8px">
+              <button class="btn" type="submit">Send Message</button>
+              <button class="btn secondary" type="button" onclick="alert('Call us at +92 300 0000000')">Call Us</button>
+            </div>
+          </form>
+        </div>
+
+        <footer>
+          © <span id="year"></span> MotorCity — RC Kids Play Area • Swat Township • Built with care by the MotorCity team.
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simple nav click behavior
+    document.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', () => {
+        document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+        item.classList.add('active');
+        // naive scroll / focus demo - in a real site you'd route or scroll to sections
+      })
+    })
+  </script>
+</body>
+</html>
